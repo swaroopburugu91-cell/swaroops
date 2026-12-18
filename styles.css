@@ -81,6 +81,39 @@ textarea {
   z-index: 120;
 }
 
+.santa-roamer {
+  position: fixed;
+  top: 10%;
+  left: -88px;
+  z-index: 70;
+  width: clamp(54px, 7vw, 76px);
+  height: auto;
+  pointer-events: none;
+  filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.35));
+  animation: santa-roam 40s linear infinite;
+}
+
+@keyframes santa-roam {
+  0% { top: 10%; left: -88px; transform: scaleX(1) rotate(-5deg); }
+  8% { top: 5%; left: 18%; transform: scaleX(1) rotate(3deg); }
+  16% { top: 5%; left: calc(100% - 88px); transform: scaleX(1) rotate(0); }
+  20% { top: 10%; left: calc(100% - 88px); transform: scaleX(-1) rotate(5deg); }
+  38% { top: 48%; left: calc(100% - 88px); transform: scaleX(-1) rotate(0); }
+  46% { top: 78%; left: calc(100% - 88px); transform: scaleX(-1) rotate(-5deg); }
+  50% { top: 84%; left: 70%; transform: scaleX(-1) rotate(3deg); }
+  68% { top: 84%; left: 2%; transform: scaleX(-1) rotate(0); }
+  72% { top: 78%; left: 0; transform: scaleX(1) rotate(5deg); }
+  90% { top: 42%; left: 0; transform: scaleX(1) rotate(0); }
+  96% { top: 10%; left: 0; transform: scaleX(1) rotate(-3deg); }
+  100% { top: 10%; left: -88px; transform: scaleX(1) rotate(-5deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .santa-roamer {
+    display: none;
+  }
+}
+
 /* ===================================================
    FLOATING CONTROLS
 =================================================== */

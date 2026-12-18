@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#071e17" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>SWAROOPS | BVCITS Christmas Celebrations 2026</title>
+  <meta
+    name="description"
+    content="Cordial Christmas Celebrations 2026 invitation for Hon'ble Chairman Sir, Respected Principal Sir, and Respected AO Sir of Bonam Venkata Chalamayya Institute of Technology & Science (BVCITS)."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Great+Vibes&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+  <link rel="stylesheet" href="styles.css?v=7" />
+</head>
+<body class="locked">
+  <!-- Ambient Snow & Sparkle Layer -->
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Subtle Floating Controls -->
+  <div class="floating-controls no-print" aria-label="Invitation controls">
+    <button
+      id="music-toggle"
+      class="control-pill"
+      type="button"
+      title="Play or mute festive chimes"
+      aria-pressed="false"
+    >
+      <span class="control-icon" id="music-icon">♪</span>
+      <span class="control-label">Chimes</span>
+    </button>
+    <button
+      id="snow-toggle"
+      class="control-pill"
+      type="button"
+      title="Toggle snowfall"
+      aria-pressed="true"
+    >
+      <span class="control-icon">❄</span>
+      <span class="control-label">Snow</span>
+    </button>
+    <button
+      id="customize-toggle"
+      class="control-pill"
+      type="button"
+      title="Customize details & generate personalized links"
+    >
+      <span class="control-icon">✎</span>
+      <span class="control-label">Customize</span>
+    </button>
+  </div>
+
+  <!-- ===================================================
+       STEP 1: SELECT ROLE SCREEN
+  ==================================================== -->
+  <section id="role-screen" class="role-screen no-print" aria-label="Select Role">
+    <div class="hanging-ornaments" aria-hidden="true">
+      <div class="ornament ornament-1">
+        <span class="ornament-string"></span>
+        <span class="ornament-cap"></span>
+        <span class="ornament-ball"></span>
+      </div>
+      <div class="ornament ornament-2">
+        <span class="ornament-string"></span>
+        <span class="ornament-cap"></span>
+        <span class="ornament-ball gold"></span>
+      </div>
+      <div class="ornament ornament-3">
+        <span class="ornament-string"></span>
+        <span class="ornament-cap"></span>
+        <span class="ornament-ball"></span>
+      </div>
+      <div class="ornament ornament-4">
+        <span class="ornament-string"></span>
+        <span class="ornament-cap"></span>
+        <span class="ornament-ball gold"></span>
+      </div>
+    </div>
+
+    <div class="role-container">
+      <div class="star-crest" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="46" height="46" fill="none">
+          <path d="M32 4L36.5 25.5L58 32L36.5 38.5L32 60L27.5 38.5L6 32L27.5 25.5L32 4Z" fill="url(#roleGoldGrad)" />
+          <circle cx="32" cy="32" r="4" fill="#fff8e1" />
+          <defs>
+            <linearGradient id="roleGoldGrad" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#f7e3a1" />
+              <stop offset="0.5" stop-color="#d4af37" />
+              <stop offset="1" stop-color="#9e761e" />
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <p class="eyebrow">Bonam Venkata Chalamayya Institute of Technology &amp; Science</p>
+      <h1 class="script-title">Christmas Celebrations <span data-bind="year">2026</span></h1>
+      <p class="role-prompt">Please select your role to open your personal invitation</p>
+
+      <div class="role-grid" role="group" aria-label="Choose your role">
+        <button class="role-card role-rank-1" type="button" data-select-role="chairman">
+          <span class="role-order" aria-hidden="true">1</span>
+          <span class="role-icon role-icon-photo">
+            <img src="assets/chairman.jpg" alt="Hon'ble Chairman Sir" class="role-photo" />
+          </span>
+          <span class="role-info">
+            <span class="role-badge">Hon'ble Guest of Honour</span>
+            <span class="role-title">Chairman Sir</span>
+            <span class="role-sub" data-bind="chairmanName">Chairman, BVCITS</span>
+          </span>
+          <span class="role-action">Open →</span>
+        </button>
+
+        <button class="role-card role-rank-2" type="button" data-select-role="principal">
+          <span class="role-order" aria-hidden="true">2</span>
+          <span class="role-icon role-icon-photo">
+            <img src="assets/principal.jpg" alt="Respected Principal Sir" class="role-photo photo-principal" />
+          </span>
+          <span class="role-info">
+            <span class="role-badge">Respected Guest</span>
+            <span class="role-title">Principal Sir</span>
+            <span class="role-sub" data-bind="principalName">Principal, BVCITS</span>
+          </span>
+          <span class="role-action">Open →</span>
+        </button>
+
+        <button class="role-card role-rank-3" type="button" data-select-role="ao">
+          <span class="role-order" aria-hidden="true">3</span>
+          <span class="role-icon" aria-hidden="true">
+            <svg viewBox="0 0 36 36" width="28" height="28" fill="none">
+              <path d="M18 5L29 10V18C29 24.5 24 28.8 18 31C12 28.8 7 24.5 7 18V10L18 5Z" stroke="#d4af37" stroke-width="1.6" fill="rgba(212,175,55,0.18)" />
+              <path d="M14 18L17 21L23 15" stroke="#f0d78c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+          <span class="role-info">
+            <span class="role-badge">Respected Guest</span>
+            <span class="role-title">AO Sir</span>
+            <span class="role-sub" data-bind="aoName">Administrative Officer, BVCITS</span>
+          </span>
+          <span class="role-action">Open →</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================
+       STEP 2: ROYAL ENVELOPE EXPERIENCE
+  ==================================================== -->
+  <section id="envelope-screen" class="envelope-screen hidden no-print" aria-label="Open Invitation" aria-hidden="true">
+    <div class="hanging-ornaments" aria-hidden="true">
+      <div class="ornament ornament-1">
+        <span class="ornament-string"></span>
+        <span class="ornament-cap"></span>
+        <span class="ornament-ball"></span>
+      </div>
+      <div class="ornament ornament-2">
+        <span class="ornament-string"></span>
+        <span class="ornament-cap"></span>
+        <span class="ornament-ball gold"></span>
+      </div>
+      <div class="ornament ornament-3">
+        <span class="ornament-string"></span>
+        <span class="ornament-cap"></span>
+        <span class="ornament-ball"></span>
+      </div>
+      <div class="ornament ornament-4">
+        <span class="ornament-string"></span>
+        <span class="ornament-cap"></span>
+        <span class="ornament-ball gold"></span>
+      </div>
+    </div>
+
+    <div class="envelope-intro-header">
+      <div class="star-crest" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="44" height="44" fill="none">
+          <path d="M32 4L36.5 25.5L58 32L36.5 38.5L32 60L27.5 38.5L6 32L27.5 25.5L32 4Z" fill="url(#goldGrad)" />
+          <circle cx="32" cy="32" r="4" fill="#fff8e1" />
+          <defs>
+            <linearGradient id="goldGrad" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#f7e3a1" />
+              <stop offset="0.5" stop-color="#d4af37" />
+              <stop offset="1" stop-color="#9e761e" />
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <p class="eyebrow">Bonam Venkata Chalamayya Institute of Technology &amp; Science</p>
+      <h2 class="script-title">Christmas Celebrations <span data-bind="year">2026</span></h2>
+    </div>
+
+    <div class="envelope-stage">
+      <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Tap wax seal to open Christmas invitation">
+        <div class="envelope-back"></div>
+        <div class="envelope-letter-preview">
+          <img
+            id="envelope-photo-chairman"
+            data-icon-for="chairman"
+            src="assets/chairman.jpg"
+            alt="Hon'ble Chairman Sir"
+            class="envelope-photo"
+          />
+          <img
+            id="envelope-photo-principal"
+            data-icon-for="principal"
+            src="assets/principal.jpg"
+            alt="Respected Principal Sir"
+            class="envelope-photo photo-principal"
+            hidden
+          />
+          <p class="letter-preview-small">CORDIAL INVITATION</p>
+          <p class="letter-preview-script">Season's Greetings</p>
+          <p class="letter-preview-to" id="envelope-recipient">
+            Hon'ble Chairman Sir
+          </p>
+        </div>
+        <div class="envelope-front-left"></div>
+        <div class="envelope-front-right"></div>
+        <div class="envelope-front-bottom"></div>
+        <div class="envelope-flap"></div>
+        <button class="wax-seal" id="open-seal" type="button" aria-label="Break wax seal and open invitation">
+          <span class="seal-ring">
+            <span class="seal-monogram">BVCITS</span>
+            <span class="seal-sub">OPEN</span>
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <p class="tap-hint">Tap the golden seal to open your invitation</p>
+
+    <button id="back-to-role-btn" class="back-role-btn" type="button">
+      ← Change Role
+    </button>
+  </section>
+
+  <!-- ===================================================
+       MAIN INVITATION EXPERIENCE
+  ==================================================== -->
+  <main id="invitation-content" class="invitation-content" aria-hidden="true">
+    <!-- Top Banner -->
+    <header class="hero-section">
+      <div class="hero-crest" aria-hidden="true">
+        <svg viewBox="0 0 120 40" width="120" height="40" fill="none">
+          <path d="M5 20H46" stroke="#d4af37" stroke-width="1.2" opacity="0.8" />
+          <path d="M74 20H115" stroke="#d4af37" stroke-width="1.2" opacity="0.8" />
+          <path d="M60 4L63 16.5L76 20L63 23.5L60 36L57 23.5L44 20L57 16.5L60 4Z" fill="#d4af37" />
+          <circle cx="48" cy="20" r="2" fill="#f5de98" />
+          <circle cx="72" cy="20" r="2" fill="#f5de98" />
+        </svg>
+      </div>
+      <p class="institution-name">Bonam Venkata Chalamayya<br />Institute of Technology &amp; Science</p>
+      <p class="institution-sub">BVCITS • Batlapalem, Indupalli Post, Amalapuram – 533221</p>
+      <p class="institution-dist">Dr. B.R. Ambedkar Konaseema District, Andhra Pradesh</p>
+
+      <div class="hero-divider" aria-hidden="true"></div>
+
+      <p class="hero-kicker">Cordially Invites You To</p>
+      <h2 class="hero-title">Christmas Celebrations</h2>
+      <p class="hero-year" data-bind="year">2026</p>
+
+      <div class="hero-portrait-wrap" id="hero-portrait-wrap">
+        <img
+          data-icon-for="chairman"
+          src="assets/chairman.jpg"
+          alt="Hon'ble Chairman Sir"
+          class="hero-portrait"
+        />
+        <img
+          data-icon-for="principal"
+          src="assets/principal.jpg"
+          alt="Respected Principal Sir"
+          class="hero-portrait photo-principal"
+          hidden
+        />
+      </div>
+
+      <div class="guest-ribbon" id="guest-ribbon">
+        <span>Cordially Honouring</span>
+        <strong id="ribbon-recipient">Hon'ble Chairman Sir</strong>
+      </div>
+
+      <div class="quick-switch-bar no-print" role="group" aria-label="Switch personalized view">
+        <button class="mini-chip active" type="button" data-guest-btn="chairman">1. Chairman Sir</button>
+        <button class="mini-chip" type="button" data-guest-btn="principal">2. Principal Sir</button>
+        <button class="mini-chip" type="button" data-guest-btn="ao">3. AO Sir</button>
+      </div>
+    </header>
+
+    <!-- Formal Parchment Invitation Card -->
+    <section class="section card-section">
+      <article class="parchment-card reveal">
+        <!-- Corner Holly / Gold Flourishes -->
+        <svg class="corner tl" viewBox="0 0 60 60" aria-hidden="true">
+          <path d="M4 56V16C4 9.373 9.373 4 16 4H56" stroke="#b98e2f" stroke-width="2" fill="none" />
+          <path d="M10 50V18C10 13.582 13.582 10 18 10H50" stroke="#d4af37" stroke-width="0.9" fill="none" opacity="0.7" />
+          <circle cx="14" cy="14" r="3" fill="#8b1e2e" />
+        </svg>
+        <svg class="corner tr" viewBox="0 0 60 60" aria-hidden="true">
+          <path d="M4 56V16C4 9.373 9.373 4 16 4H56" stroke="#b98e2f" stroke-width="2" fill="none" />
+          <path d="M10 50V18C10 13.582 13.582 10 18 10H50" stroke="#d4af37" stroke-width="0.9" fill="none" opacity="0.7" />
+          <circle cx="14" cy="14" r="3" fill="#8b1e2e" />
+        </svg>
+        <svg class="corner bl" viewBox="0 0 60 60" aria-hidden="true">
+          <path d="M4 56V16C4 9.373 9.373 4 16 4H56" stroke="#b98e2f" stroke-width="2" fill="none" />
+          <path d="M10 50V18C10 13.582 13.582 10 18 10H50" stroke="#d4af37" stroke-width="0.9" fill="none" opacity="0.7" />
+          <circle cx="14" cy="14" r="3" fill="#8b1e2e" />
+        </svg>
+        <svg class="corner br" viewBox="0 0 60 60" aria-hidden="true">
+          <path d="M4 56V16C4 9.373 9.373 4 16 4H56" stroke="#b98e2f" stroke-width="2" fill="none" />
+          <path d="M10 50V18C10 13.582 13.582 10 18 10H50" stroke="#d4af37" stroke-width="0.9" fill="none" opacity="0.7" />
+          <circle cx="14" cy="14" r="3" fill="#8b1e2e" />
+        </svg>
+
+        <div class="parchment-inner">
+          <p class="salutation-label">With Highest Respect &amp; Season's Greetings</p>
+
+          <div class="addressed-block" id="addressed-block">
+            <p class="addressed-to">To</p>
+            <h3 class="addressed-names" id="addressed-names">
+              <span>The Hon'ble Chairman Sir</span>
+            </h3>
+            <p class="addressed-inst">BVCITS, Batlapalem</p>
+          </div>
+
+          <div class="ornamental-line" aria-hidden="true">
+            <span></span>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="#8b1e2e">
+              <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z" />
+            </svg>
+            <span></span>
+          </div>
+
+          <p class="card-salutation" id="card-salutation">Respected Chairman Sir,</p>
+
+          <p class="card-body">
+            Warm Season’s Greetings and heartfelt wishes for a joyous Christmas! With immense respect
+            and delight, the <strong data-bind="organizer">Students &amp; Organizing Committee</strong>
+            of BVCITS cordially invites you to grace our
+            <strong data-bind="eventTitle">Christmas Celebrations 2026</strong> with your esteemed
+            presence and blessings.
+          </p>
+
+          <p class="card-body" id="card-body-personal">
+            Christmas is a celebration of peace, gratitude, kindness, and togetherness. Your
+            visionary leadership, constant encouragement, and unwavering support have always made our
+            campus feel like one family. Having you with us on this special occasion will truly
+            inspire us all and make the celebration memorable.
+          </p>
+
+          <blockquote class="festive-quote">
+            “Peace on earth, goodwill toward all — wishing you a Merry Christmas and a bright,
+            prosperous New Year.”
+          </blockquote>
+
+          <div class="signature-block">
+            <p class="closing-line">With deepest respects and warm regards,</p>
+            <p class="signature-script" data-bind="organizer">Students &amp; Organizing Committee</p>
+            <p class="signature-meta">
+              <span data-bind="department">BVCITS Campus Family</span> • Batlapalem, Amalapuram
+            </p>
+            <p class="signature-contact" id="contact-line">
+              Contact: <span data-bind="contact">+91 XXXXX XXXXX</span>
+            </p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Event Details + Live Countdown -->
+    <section class="section details-section reveal">
+      <div class="section-heading">
+        <p class="section-kicker">Mark the Occasion</p>
+        <h3 class="section-title">Celebration Details</h3>
+      </div>
+
+      <div class="details-grid">
+        <div class="detail-card">
+          <div class="detail-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6">
+              <rect x="3" y="5" width="18" height="16" rx="2" />
+              <path d="M16 3v4M8 3v4M3 10h18" />
+            </svg>
+          </div>
+          <p class="detail-label">Date</p>
+          <p class="detail-value" data-bind="dateDisplay">Tuesday, 22 December 2026</p>
+        </div>
+
+        <div class="detail-card">
+          <div class="detail-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 7v5l3.5 2" />
+            </svg>
+          </div>
+          <p class="detail-label">Time</p>
+          <p class="detail-value" data-bind="timeDisplay">2:00 PM Onwards</p>
+        </div>
+
+        <div class="detail-card">
+          <div class="detail-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6">
+              <path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z" />
+              <circle cx="12" cy="10" r="2.5" />
+            </svg>
+          </div>
+          <p class="detail-label">Venue</p>
+          <p class="detail-value" data-bind="venue">BVCITS Auditorium, Batlapalem</p>
+        </div>
+      </div>
+
+      <!-- Countdown -->
+      <div class="countdown-box" aria-live="polite">
+        <p class="countdown-label" id="countdown-heading">Countdown to the Celebration</p>
+        <div class="countdown-grid" id="countdown-grid">
+          <div class="count-unit">
+            <span class="count-num" id="cd-days">00</span>
+            <span class="count-lbl">Days</span>
+          </div>
+          <div class="count-sep" aria-hidden="true">:</div>
+          <div class="count-unit">
+            <span class="count-num" id="cd-hours">00</span>
+            <span class="count-lbl">Hours</span>
+          </div>
+          <div class="count-sep" aria-hidden="true">:</div>
+          <div class="count-unit">
+            <span class="count-num" id="cd-mins">00</span>
+            <span class="count-lbl">Minutes</span>
+          </div>
+          <div class="count-sep" aria-hidden="true">:</div>
+          <div class="count-unit">
+            <span class="count-num" id="cd-secs">00</span>
+            <span class="count-lbl">Seconds</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="action-buttons no-print">
+        <button id="add-calendar-btn" class="btn btn-gold" type="button">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="3" y="5" width="18" height="16" rx="2" />
+            <path d="M16 3v4M8 3v4M3 10h18M12 14v4M10 16h4" />
+          </svg>
+          Add to Calendar
+        </button>
+        <button id="rsvp-open-btn" class="btn btn-crimson" type="button">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M20 6L9 17l-5-5" />
+          </svg>
+          Confirm Presence / Wishes
+        </button>
+        <button id="print-btn" class="btn btn-outline" type="button">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+            <rect x="6" y="14" width="12" height="7" />
+          </svg>
+          Print / Save PDF
+        </button>
+      </div>
+    </section>
+
+    <!-- Honored Guest Spotlight (Individual Card) -->
+    <section class="section dignitaries-section reveal">
+      <div class="section-heading">
+        <p class="section-kicker">Guest of Honour</p>
+        <h3 class="section-title">With Deepest Respect</h3>
+      </div>
+
+      <div class="honour-spotlight">
+        <div class="dignitary-emblem has-photo" id="spotlight-icon">
+          <img
+            data-icon-for="chairman"
+            src="assets/chairman.jpg"
+            alt="Hon'ble Chairman Sir"
+            class="spotlight-photo"
+          />
+          <img
+            data-icon-for="principal"
+            src="assets/principal.jpg"
+            alt="Respected Principal Sir"
+            class="spotlight-photo photo-principal"
+            hidden
+          />
+          <svg data-icon-for="ao" viewBox="0 0 36 36" width="34" height="34" fill="none" hidden>
+            <path d="M18 5L29 10V18C29 24.5 24 28.8 18 31C12 28.8 7 24.5 7 18V10L18 5Z" stroke="#d4af37" stroke-width="1.6" fill="rgba(212,175,55,0.2)" />
+            <path d="M14 18L17 21L23 15" stroke="#f0d78c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <p class="dignitary-role" id="spotlight-role">Hon'ble Chairman Sir</p>
+        <p class="dignitary-name" id="spotlight-name">Chairman, BVCITS</p>
+        <p class="dignitary-note" id="spotlight-note">
+          For your visionary leadership, generosity, and enduring inspiration.
+        </p>
+      </div>
+    </section>
+
+    <!-- Program Schedule -->
+    <section class="section timeline-section reveal">
+      <div class="section-heading">
+        <p class="section-kicker">Order of Events</p>
+        <h3 class="section-title">Festive Programme</h3>
+      </div>
+
+      <ol class="timeline">
+        <li class="timeline-item">
+          <span class="timeline-dot" aria-hidden="true"></span>
+          <div class="timeline-content">
+            <span class="timeline-step">I</span>
+            <h4>Welcome &amp; Invocation Prayer</h4>
+            <p id="timeline-welcome">Opening prayer and warm welcome to our Hon'ble Chairman Sir.</p>
+          </div>
+        </li>
+        <li class="timeline-item">
+          <span class="timeline-dot" aria-hidden="true"></span>
+          <div class="timeline-content">
+            <span class="timeline-step">II</span>
+            <h4>Christmas Carols &amp; Choir</h4>
+            <p>Soulful carol performances and joyful melodies celebrating the spirit of the season.</p>
+          </div>
+        </li>
+        <li class="timeline-item">
+          <span class="timeline-dot" aria-hidden="true"></span>
+          <div class="timeline-content">
+            <span class="timeline-step">III</span>
+            <h4 id="timeline-address-title">Special Address &amp; Blessings</h4>
+            <p id="timeline-address">Inspiring Christmas message and blessings from our Hon'ble Chairman Sir.</p>
+          </div>
+        </li>
+        <li class="timeline-item">
+          <span class="timeline-dot" aria-hidden="true"></span>
+          <div class="timeline-content">
+            <span class="timeline-step">IV</span>
+            <h4>Cake Cutting &amp; Cultural Highlights</h4>
+            <p>Ceremonial Christmas cake cutting, skits, and festive performances by our students.</p>
+          </div>
+        </li>
+        <li class="timeline-item">
+          <span class="timeline-dot" aria-hidden="true"></span>
+          <div class="timeline-content">
+            <span class="timeline-step">V</span>
+            <h4>Vote of Thanks &amp; Refreshments</h4>
+            <p>Closing gratitude followed by sharing seasonal treats and warm fellowship.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-wreath" aria-hidden="true">✦ ❄ ✦</div>
+      <p class="footer-script">Merry Christmas &amp; Happy New Year</p>
+      <p class="footer-college">Bonam Venkata Chalamayya Institute of Technology &amp; Science (BVCITS)</p>
+      <p class="footer-address">Batlapalem, Indupalli Post, Amalapuram – 533221 • Andhra Pradesh</p>
+      <div class="footer-actions no-print">
+        <button id="change-role-footer-btn" class="link-btn" type="button">Change Role</button>
+        <span aria-hidden="true">•</span>
+        <button id="replay-envelope-btn" class="link-btn" type="button">Replay Envelope</button>
+        <span aria-hidden="true">•</span>
+        <button id="footer-share-btn" class="link-btn" type="button">Copy Shareable Link</button>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ===================================================
+       MODAL: RSVP / SEND BLESSINGS
+  ==================================================== -->
+  <div id="rsvp-modal" class="modal no-print" role="dialog" aria-modal="true" aria-labelledby="rsvp-title" hidden>
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-panel">
+      <button class="modal-close" type="button" aria-label="Close dialog" data-close-modal>&times;</button>
+      <p class="modal-kicker">Season's Response</p>
+      <h3 id="rsvp-title" class="modal-title">Confirm Presence or Leave Wishes</h3>
+      <form id="rsvp-form" class="modal-form">
+        <label class="field">
+          <span>Your Name / Title</span>
+          <select id="rsvp-role">
+            <option value="Hon'ble Chairman Sir">Hon'ble Chairman Sir</option>
+            <option value="Respected Principal Sir">Respected Principal Sir</option>
+            <option value="Respected AO Sir">Respected AO Sir</option>
+            <option value="Faculty / Guest">Faculty / Guest</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Response</span>
+          <div class="radio-row">
+            <label class="radio-pill">
+              <input type="radio" name="attendance" value="Gladly Attending" checked />
+              <span>Gladly Attending</span>
+            </label>
+            <label class="radio-pill">
+              <input type="radio" name="attendance" value="Sending Blessings" />
+              <span>Sending Blessings</span>
+            </label>
+          </div>
+        </label>
+        <label class="field">
+          <span>Message / Blessings (Optional)</span>
+          <textarea id="rsvp-message" rows="3" placeholder="Wishing everyone a joyful Christmas celebration..."></textarea>
+        </label>
+        <div class="modal-actions">
+          <button type="submit" class="btn btn-gold">Send Confirmation</button>
+          <button type="button" id="copy-rsvp-btn" class="btn btn-outline dark">Copy for WhatsApp</button>
+        </div>
+      </form>
+      <div id="rsvp-success" class="rsvp-success" hidden>
+        <div class="success-star" aria-hidden="true">✦</div>
+        <h4>Thank You, Respected Sir!</h4>
+        <p id="rsvp-summary"></p>
+        <p class="success-sub">Your response is greatly appreciated. Merry Christmas!</p>
+        <button type="button" class="btn btn-gold" data-close-modal>Back to Invitation</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================
+       MODAL: CUSTOMIZE DETAILS & SHARE LINKS
+  ==================================================== -->
+  <div id="customize-modal" class="modal no-print" role="dialog" aria-modal="true" aria-labelledby="customize-title" hidden>
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-panel modal-wide">
+      <button class="modal-close" type="button" aria-label="Close dialog" data-close-modal>&times;</button>
+      <p class="modal-kicker">Organizer Settings</p>
+      <h3 id="customize-title" class="modal-title">Customize Event Details &amp; Share</h3>
+      <p class="modal-desc">
+        Update your event date, venue, names, or contact details below. Changes update this card
+        immediately and can be shared as personalized links for each Sir.
+      </p>
+
+      <form id="customize-form" class="modal-form two-col">
+        <label class="field">
+          <span>Event Date</span>
+          <input type="date" id="cfg-date" value="2026-12-22" required />
+        </label>
+        <label class="field">
+          <span>Start Time</span>
+          <input type="time" id="cfg-time" value="14:00" required />
+        </label>
+        <label class="field span-2">
+          <span>Venue</span>
+          <input type="text" id="cfg-venue" value="BVCITS Auditorium, Batlapalem" required />
+        </label>
+        <label class="field">
+          <span>Organizer / Team</span>
+          <input type="text" id="cfg-organizer" value="Students & Organizing Committee" required />
+        </label>
+        <label class="field">
+          <span>Department / Group</span>
+          <input type="text" id="cfg-department" value="BVCITS Campus Family" />
+        </label>
+        <label class="field">
+          <span>Contact Number</span>
+          <input type="text" id="cfg-contact" value="+91 XXXXX XXXXX" />
+        </label>
+        <label class="field">
+          <span>Event Title</span>
+          <input type="text" id="cfg-title" value="Christmas Celebrations 2026" />
+        </label>
+        <label class="field">
+          <span>Chairman Sir Name (optional)</span>
+          <input type="text" id="cfg-chairman" placeholder="e.g., Sri B. ... Garu" />
+        </label>
+        <label class="field">
+          <span>Principal Sir Name (optional)</span>
+          <input type="text" id="cfg-principal" placeholder="e.g., Dr. ... Garu" />
+        </label>
+        <label class="field span-2">
+          <span>AO Sir Name (optional)</span>
+          <input type="text" id="cfg-ao" placeholder="e.g., Sri ... Garu" />
+        </label>
+        <div class="modal-actions span-2">
+          <button type="submit" class="btn btn-gold">Save &amp; Apply Changes</button>
+          <button type="button" id="reset-cfg-btn" class="btn btn-outline dark">Reset Defaults</button>
+        </div>
+      </form>
+
+      <div class="share-links-box">
+        <p class="share-heading">Copy Separate Invitation Link</p>
+        <div class="share-buttons">
+          <button type="button" class="share-chip" data-copy-guest="chairman">1. For Chairman Sir</button>
+          <button type="button" class="share-chip" data-copy-guest="principal">2. For Principal Sir</button>
+          <button type="button" class="share-chip" data-copy-guest="ao">3. For AO Sir</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast no-print" role="status" aria-live="polite"></div>
+
+  <script src="script.js?v=7"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./service-worker.js').catch(error => {
+          console.error('Service worker registration failed:', error);
+        });
+      });
+    }
+  </script>
+</body>
+</html>

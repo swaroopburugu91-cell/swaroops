@@ -1,8 +1,8 @@
-const CACHE_NAME = 'swaroops-v3';
+const CACHE_NAME = 'swaroops-v4';
 const CORE_ASSETS = [
   './',
   './index.html',
-  './styles.css?v=8',
+  './styles.css?v=9',
   './script.js?v=7',
   './manifest.webmanifest',
   './icons/icon-192.png',

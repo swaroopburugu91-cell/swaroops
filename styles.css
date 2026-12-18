@@ -82,11 +82,12 @@ textarea {
 }
 
 .santa-roamer {
+  --parade-width: clamp(92px, 26vw, 130px);
   position: fixed;
-  top: 10%;
-  left: -88px;
+  top: 0;
+  left: calc(0px - var(--parade-width));
   z-index: 70;
-  width: clamp(54px, 7vw, 76px);
+  width: var(--parade-width);
   height: auto;
   pointer-events: none;
   filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.35));
@@ -94,18 +95,17 @@ textarea {
 }
 
 @keyframes santa-roam {
-  0% { top: 10%; left: -88px; transform: scaleX(1) rotate(-5deg); }
-  8% { top: 5%; left: 18%; transform: scaleX(1) rotate(3deg); }
-  16% { top: 5%; left: calc(100% - 88px); transform: scaleX(1) rotate(0); }
-  20% { top: 10%; left: calc(100% - 88px); transform: scaleX(-1) rotate(5deg); }
-  38% { top: 48%; left: calc(100% - 88px); transform: scaleX(-1) rotate(0); }
-  46% { top: 78%; left: calc(100% - 88px); transform: scaleX(-1) rotate(-5deg); }
-  50% { top: 84%; left: 70%; transform: scaleX(-1) rotate(3deg); }
-  68% { top: 84%; left: 2%; transform: scaleX(-1) rotate(0); }
-  72% { top: 78%; left: 0; transform: scaleX(1) rotate(5deg); }
-  90% { top: 42%; left: 0; transform: scaleX(1) rotate(0); }
-  96% { top: 10%; left: 0; transform: scaleX(1) rotate(-3deg); }
-  100% { top: 10%; left: -88px; transform: scaleX(1) rotate(-5deg); }
+  0% { top: 0; left: calc(0px - var(--parade-width)); transform: scaleX(1) rotate(-5deg); }
+  12% { top: 0; left: 30%; transform: scaleX(1) rotate(3deg); }
+  24% { top: 0; left: calc(100% - var(--parade-width)); transform: scaleX(1) rotate(0); }
+  28% { top: 8%; left: calc(100% - 22px); transform: scaleX(-1) rotate(5deg); }
+  44% { top: 68%; left: calc(100% - 22px); transform: scaleX(-1) rotate(0); }
+  48% { top: calc(100% - 68px); left: calc(100% - var(--parade-width)); transform: scaleX(-1) rotate(-5deg); }
+  66% { top: calc(100% - 68px); left: 0; transform: scaleX(-1) rotate(0); }
+  70% { top: 68%; left: calc(22px - var(--parade-width)); transform: scaleX(1) rotate(5deg); }
+  86% { top: 30%; left: calc(22px - var(--parade-width)); transform: scaleX(1) rotate(0); }
+  96% { top: 8%; left: calc(22px - var(--parade-width)); transform: scaleX(1) rotate(-3deg); }
+  100% { top: 0; left: calc(0px - var(--parade-width)); transform: scaleX(1) rotate(-5deg); }
 }
 
 @media (prefers-reduced-motion: reduce) {

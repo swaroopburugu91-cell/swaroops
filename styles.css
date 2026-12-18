@@ -84,7 +84,7 @@ textarea {
 .santa-roamer {
   --parade-width: clamp(92px, 26vw, 130px);
   position: fixed;
-  top: 0;
+  top: 7%;
   left: calc(0px - var(--parade-width));
   z-index: 70;
   width: var(--parade-width);
@@ -95,9 +95,9 @@ textarea {
 }
 
 @keyframes santa-roam {
-  0% { top: 0; left: calc(0px - var(--parade-width)); transform: scaleX(1) rotate(-5deg); }
-  12% { top: 0; left: 30%; transform: scaleX(1) rotate(3deg); }
-  24% { top: 0; left: calc(100% - var(--parade-width)); transform: scaleX(1) rotate(0); }
+  0% { top: 7%; left: calc(0px - var(--parade-width)); transform: scaleX(1) rotate(-5deg); }
+  12% { top: 7%; left: 30%; transform: scaleX(1) rotate(3deg); }
+  24% { top: 7%; left: calc(100% - var(--parade-width)); transform: scaleX(1) rotate(0); }
   28% { top: 8%; left: calc(100% - 22px); transform: scaleX(-1) rotate(5deg); }
   44% { top: 68%; left: calc(100% - 22px); transform: scaleX(-1) rotate(0); }
   48% { top: calc(100% - 68px); left: calc(100% - var(--parade-width)); transform: scaleX(-1) rotate(-5deg); }
@@ -105,7 +105,7 @@ textarea {
   70% { top: 68%; left: calc(22px - var(--parade-width)); transform: scaleX(1) rotate(5deg); }
   86% { top: 30%; left: calc(22px - var(--parade-width)); transform: scaleX(1) rotate(0); }
   96% { top: 8%; left: calc(22px - var(--parade-width)); transform: scaleX(1) rotate(-3deg); }
-  100% { top: 0; left: calc(0px - var(--parade-width)); transform: scaleX(1) rotate(-5deg); }
+  100% { top: 7%; left: calc(0px - var(--parade-width)); transform: scaleX(1) rotate(-5deg); }
 }
 
 @media (prefers-reduced-motion: reduce) {
